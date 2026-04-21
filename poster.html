@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>โปสเตอร์ทริป — Iberian Dream</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a; --white: #ffffff; --gray-100: #fafafa;
+      --gray-200: #f0f0f0; --gray-400: #d0d0d0; --gray-600: #999; --gray-800: #666;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--white); color: var(--black); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: var(--white); }
+    ::-webkit-scrollbar-thumb { background: var(--black); }
+
+    /* ── TEXT ANIMATIONS ── */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes slideInLeft {
+      from { opacity: 0; transform: translateX(-50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(50px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes typewriter {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+    @keyframes blink {
+      0%, 50% { border-color: transparent; }
+      51%, 100% { border-color: var(--black); }
+    }
+    
+    .animate-text { animation: fadeInUp 0.8s ease-out; }
+    .animate-slide-left { animation: slideInLeft 0.8s ease-out; }
+    .animate-slide-right { animation: slideInRight 0.8s ease-out; }
+    .typewriter {
+      overflow: hidden;
+      border-right: 2px solid var(--black);
+      white-space: nowrap;
+      animation: typewriter 2s steps(20) 1s forwards, blink 1s infinite;
+      width: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 300;
+      height: 72px; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 3rem; background: rgba(255,255,255,0.96); 
+      border-bottom: 1px solid var(--gray-200); backdrop-filter: blur(16px);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic;
+      color: var(--black); text-decoration: none; letter-spacing: 0.5px;
+    }
+    .nav-center { display: flex; gap: 0.2rem; }
+    .nav-center a {
+      text-decoration: none; color: var(--gray-600); font-size: 0.78rem;
+      font-weight: 500; letter-spacing: 1.5px; text-transform: uppercase;
+      padding: 0.5rem 1rem; border-radius: 2px;
+      transition: color 0.2s, background 0.2s;
+    }
+    .nav-center a:hover, .nav-center a.active { color: var(--white); background: var(--black); }
+    .nav-cta {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      color: var(--white); background: var(--black); border: none;
+      padding: 0.55rem 1.4rem; border-radius: 2px; cursor: pointer;
+      text-decoration: none; transition: opacity 0.2s;
+    }
+    .nav-cta:hover { opacity: 0.8; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 1.5px; background: var(--black); transition: all 0.3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+    .mobile-menu {
+      display: none; position: fixed; top: 72px; left: 0; right: 0; z-index: 299;
+      background: var(--black); flex-direction: column; padding: 1rem 2rem 2rem;
+    }
+    .mobile-menu.open { display: flex; animation: slideDown 0.3s ease; }
+    @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    .mobile-menu a { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase; padding: 1rem 0; border-bottom: 1px solid rgba(255,255,255,0.08); transition: color 0.2s; }
+    .mobile-menu a:hover, .mobile-menu a.active { color: var(--white); }
+
+    /* ── HERO ── */
+    .page-hero {
+      margin-top: 72px; padding: 5rem 3rem;
+      background: var(--white); color: var(--black); text-align: center;
+      border-bottom: 1px solid var(--gray-200);
+    }
+    .hero-eyebrow {
+      font-size: 0.68rem; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--gray-600); margin-bottom: 1rem;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      line-height: 1.1; margin-bottom: 1rem;
+    }
+    .hero-desc {
+      font-size: 0.9rem; color: var(--gray-600);
+      max-width: 500px; margin: 0 auto;
+    }
+
+    /* ── GALLERY ── */
+    .gallery-section { padding: 6rem 3rem; max-width: 1000px; margin: 0 auto; }
+    .poster-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+    }
+    .poster-item {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 3/4; background: var(--gray-100);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1);
+      border: 1px solid var(--gray-200);
+    }
+    .poster-item:hover { transform: translateY(-8px); }
+    .poster-item img {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      filter: grayscale(30%);
+      transition: filter 0.4s, transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+    .poster-item:hover img { filter: grayscale(0%); transform: scale(1.05); }
+    .poster-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%);
+      display: flex; align-items: flex-end; padding: 1.5rem;
+      opacity: 0; transition: opacity 0.35s ease;
+    }
+    .poster-item:hover .poster-overlay { opacity: 1; }
+    .poster-overlay span {
+      color: var(--white); font-size: 0.9rem; font-weight: 600;
+      display: flex; align-items: center; gap: 0.5rem;
+      animation: fadeInUp 0.6s ease-out;
+    }
+
+    /* ── LIGHTBOX ── */
+    #lightbox {
+      display: none; opacity: 0; transition: opacity 0.3s ease;
+      position: fixed; inset: 0; z-index: 999;
+      background: rgba(0,0,0,0.95); backdrop-filter: blur(10px);
+      align-items: center; justify-content: center;
+    }
+    #lightbox.open { opacity: 1; }
+    .lb-inner {
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; gap: 1.5rem;
+      animation: lbIn 0.35s cubic-bezier(0.22,1,0.36,1);
+    }
+    @keyframes lbIn { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: scale(1); } }
+    .lb-close {
+      position: absolute; top: -3.5rem; right: 0;
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); width: 40px; height: 40px;
+      font-size: 1.2rem; cursor: pointer; transition: background 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-close:hover { background: var(--white); color: var(--black); }
+    .lb-nav-row { display: flex; align-items: center; gap: 1.5rem; }
+    .lb-nav {
+      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+      color: var(--white); width: 48px; height: 48px;
+      font-size: 1.5rem; cursor: pointer; transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .lb-nav:hover { background: var(--white); color: var(--black); }
+    #lbImg {
+      max-width: 75vw; max-height: 78vh; object-fit: contain;
+      transition: opacity 0.25s;
+    }
+    .lb-dots { display: flex; gap: 0.5rem; }
+    .lb-counter { color: rgba(255,255,255,0.5); font-size: 0.82rem; }
+
+    footer {background: var(--white); color: var(--gray-600); text-align: center; padding: 2rem; font-size: 0.75rem; letter-spacing: 1px; border-top: 1px solid var(--gray-200);}
+    footer span { color: var(--black); }
+
+    @media(max-width:900px){
+      nav{padding:0 1.5rem}
+      .nav-center,.nav-cta{display:none}
+      .hamburger{display:flex}
+      .gallery-section{padding:4rem 1.5rem}
+      .poster-grid{grid-template-columns:1fr 1fr;gap:1.5rem}
+      #lbImg{max-width:88vw}
+      .lb-nav{width:38px;height:38px;font-size:1.2rem}
+    }
+    @media(max-width:540px){
+      .poster-grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a class="nav-logo" href="index.html">Iberian Dream</a>
+  <div class="nav-center">
+    <a href="index.html">Highlights</a>
+    <a href="itinerary.html">Itinerary</a>
+    <a href="poster.html" class="active">Poster</a>
+    <a href="about.html">About</a>
+  </div>
+  <a href="itinerary.html" class="nav-cta">Book Now</a>
+  <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="closeMobileMenu()">Highlights</a>
+  <a href="itinerary.html" onclick="closeMobileMenu()">Itinerary</a>
+  <a href="poster.html" class="active" onclick="closeMobileMenu()">Poster</a>
+  <a href="about.html" onclick="closeMobileMenu()">About</a>
+</div>
+
+<div class="page-hero">
+  <p class="hero-eyebrow">Gallery</p>
+  <h1 class="hero-title typewriter">โปสเตอร์ทริป</h1>
+  <p class="hero-desc animate-text">แกลเลอรีโปสเตอร์และภาพประกอบสำหรับทริป Iberian Dream</p>
+</div>
+
+<div class="gallery-section">
+  <div class="poster-grid" id="posterGrid"></div>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox">
+  <div class="lb-inner">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <div class="lb-nav-row">
+      <button class="lb-nav" onclick="prevPoster()">‹</button>
+      <img id="lbImg" src="" alt="Poster" />
+      <button class="lb-nav" onclick="nextPoster()">›</button>
+    </div>
+    <div class="lb-dots" id="lbDots"></div>
+    <p class="lb-counter" id="lbCounter"></p>
+  </div>
+</div>
+
+<footer>© 2026 <span>Iberian Dream</span> Tour · Soulscape Explorer · All rights reserved.</footer>
+
+<script>
+var posters = [
+  { src: 'https://iberiandream.netlify.app/1.png', label: 'โปสเตอร์ทริป 1' },
+  { src: 'https://iberiandream.netlify.app/2.png', label: 'โปสเตอร์ทริป 2' }
+];
+var current = 0;
+
+// Build grid
+var grid = document.getElementById('posterGrid');
+posters.forEach(function(p, i) {
+  var item = document.createElement('div');
+  item.className = 'poster-item';
+  item.innerHTML = '<img src="' + p.src + '" alt="' + p.label + '" loading="lazy" /><div class="poster-overlay"><span><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M6.5 6.5L9.5 9.5M9.5 6.5L6.5 9.5M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' + p.label + '</span></div>';
+  item.onclick = function() { openLightbox(i); };
+  grid.appendChild(item);
+});
+
+function openLightbox(i) {
+  current = i; updateLb();
+  var lb = document.getElementById('lightbox');
+  lb.style.display = 'flex';
+  requestAnimationFrame(function() { lb.classList.add('open'); });
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  var lb = document.getElementById('lightbox');
+  lb.classList.remove('open');
+  setTimeout(function() { lb.style.display = 'none'; }, 300);
+  document.body.style.overflow = '';
+}
+function updateLb() {
+  var img = document.getElementById('lbImg');
+  img.style.opacity = '0';
+  setTimeout(function() { img.src = posters[current].src; img.style.opacity = '1'; }, 150);
+  document.getElementById('lbCounter').textContent = (current + 1) + ' / ' + posters.length;
+  var dots = document.getElementById('lbDots');
+  dots.innerHTML = '';
+  posters.forEach(function(_, i) {
+    var d = document.createElement('div');
+    d.style.cssText = 'width:8px;height:8px;border-radius:50%;cursor:pointer;transition:background 0.2s,transform 0.2s;background:' + (i === current ? '#ffffff' : 'rgba(255,255,255,0.3)') + ';transform:' + (i === current ? 'scale(1.3)' : 'scale(1)');
+    d.onclick = function() { current = i; updateLb(); };
+    dots.appendChild(d);
+  });
+}
+function prevPoster() { current = (current - 1 + posters.length) % posters.length; updateLb(); }
+function nextPoster() { current = (current + 1) % posters.length; updateLb(); }
+document.getElementById('lightbox').addEventListener('click', function(e) { if (e.target === this) closeLightbox(); });
+document.addEventListener('keydown', function(e) {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'ArrowRight') nextPoster();
+    if (e.key === 'ArrowLeft') prevPoster();
+    if (e.key === 'Escape') closeLightbox();
+  }
+});
+
+var nav = document.getElementById('mainNav');
+window.addEventListener('scroll', function() { 
+  nav.classList.toggle('scrolled', window.scrollY > 40); 
+});
+
+function toggleMenu() {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  m.classList.toggle('open'); b.classList.toggle('open');
+}
+function closeMobileMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('open');
+}
+document.addEventListener('click', function(e) {
+  var m = document.getElementById('mobileMenu'), b = document.getElementById('hamburger');
+  if (!m.contains(e.target) && !b.contains(e.target)) { 
+    m.classList.remove('open'); b.classList.remove('open'); 
+  }
+});
+</script>
+</body>
+</html>
